@@ -2,6 +2,7 @@
 
 return [
     'title' => 'نئون آرڊر',
+    'edit_title' => 'آرڊر ۾ ترميم',
     'steps' => [
         'customer' => 'گراهڪ',
         'garments' => 'ڪپڙا',
@@ -11,6 +12,7 @@ return [
     'next' => 'اڳتي',
     'back' => 'پوئتي',
     'save' => 'آرڊر محفوظ ڪريو',
+    'update' => 'آرڊر اپڊيٽ ڪريو',
     'change' => 'گراهڪ بدلايو',
     'choose_customer' => 'هي آرڊر ڪنهن لاءِ آهي؟',
     'new_customer' => 'نئون گراهڪ',
@@ -38,6 +40,8 @@ return [
     'note' => 'نوٽ (اختياري)',
     'currency' => 'روپيا',
     'saved' => 'آرڊر محفوظ ٿي ويو',
+    'updated' => 'آرڊر اپڊيٽ ٿي ويو',
+    'cannot_edit_delivered' => 'پهچائيل آرڊر ۾ ترميم نٿي ٿي سگهي.',
     'validation' => [
         'customer_required' => 'مهرباني ڪري گراهڪ چونڊيو.',
         'items_required' => 'مهرباني ڪري گهٽ ۾ گهٽ هڪ ڪپڙو چونڊيو.',

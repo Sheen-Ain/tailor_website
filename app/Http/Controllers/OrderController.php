@@ -53,6 +53,17 @@ class OrderController extends Controller
     {
         return Page::render('modules.orders.create', [
             'customer' => Customer::find($request->query('customer')),
+            'editOrder' => null,
+        ]);
+    }
+
+    public function edit(Order $order): Response
+    {
+        abort_if($order->status === 'delivered', 404);
+
+        return Page::render('modules.orders.create', [
+            'customer' => $order->customer,
+            'editOrder' => $order->load('items'),
         ]);
     }
 
@@ -167,6 +178,86 @@ class OrderController extends Controller
 
         return response()->json([
             'message' => __('orders.saved'),
+            'receipt_url' => route('orders.receipt', $order),
+        ]);
+    }
+
+    public function update(Request $request, Order $order): JsonResponse
+    {
+        if ($order->status === 'delivered') {
+            return response()->json(['message' => __('orders.cannot_edit_delivered')], 422);
+        }
+
+        $data = $request->validate([
+            'items' => ['required', 'array', 'min:1'],
+            'items.*.garment' => ['required', 'distinct', Rule::in(array_keys(config('garments.items')))],
+            'items.*.quantity' => ['required', 'integer', 'min:1', 'max:50'],
+            'items.*.price' => ['required', 'integer', 'min:0', 'max:1000000'],
+            'delivery_date' => ['required', 'date'],
+            'note' => ['nullable', 'string', 'max:500'],
+        ], [
+            'items.required' => __('orders.validation.items_required'),
+            'items.array' => __('orders.validation.items_required'),
+            'items.min' => __('orders.validation.items_required'),
+            'items.*.garment.required' => __('orders.validation.items_required'),
+            'items.*.garment.in' => __('orders.validation.items_required'),
+            'items.*.garment.distinct' => __('orders.validation.items_required'),
+            'items.*.quantity.required' => __('orders.validation.quantity'),
+            'items.*.quantity.integer' => __('orders.validation.quantity'),
+            'items.*.quantity.min' => __('orders.validation.quantity'),
+            'items.*.quantity.max' => __('orders.validation.quantity'),
+            'items.*.price.required' => __('orders.validation.price'),
+            'items.*.price.integer' => __('orders.validation.price'),
+            'items.*.price.min' => __('orders.validation.price'),
+            'items.*.price.max' => __('orders.validation.price'),
+            'delivery_date.required' => __('orders.validation.date_required'),
+            'delivery_date.date' => __('orders.validation.date_required'),
+            'note.max' => __('orders.validation.note_max'),
+        ]);
+
+        $deliveryDate = $data['delivery_date'];
+
+        if ($deliveryDate < today()->toDateString()
+            && $deliveryDate !== $order->delivery_date->toDateString()) {
+            throw ValidationException::withMessages([
+                'delivery_date' => __('orders.validation.date_past'),
+            ]);
+        }
+
+        $needed = collect($data['items'])
+            ->flatMap(fn ($item) => config("garments.items.{$item['garment']}.parts"))
+            ->unique();
+
+        $have = $order->customer->measurements()->whereIn('part', $needed)->pluck('part');
+
+        if ($needed->diff($have)->isNotEmpty()) {
+            throw ValidationException::withMessages([
+                'items' => __('orders.validation.measurements_missing'),
+            ]);
+        }
+
+        $total = (int) collect($data['items'])->sum(fn ($item) => $item['quantity'] * $item['price']);
+
+        DB::transaction(function () use ($order, $data, $total) {
+            $order->update([
+                'delivery_date' => $data['delivery_date'],
+                'total' => $total,
+                'note' => $data['note'] ?? null,
+            ]);
+
+            $order->items()->delete();
+
+            foreach ($data['items'] as $item) {
+                $order->items()->create([
+                    'garment' => $item['garment'],
+                    'quantity' => $item['quantity'],
+                    'price' => $item['price'],
+                ]);
+            }
+        });
+
+        return response()->json([
+            'message' => __('orders.updated'),
             'receipt_url' => route('orders.receipt', $order),
         ]);
     }

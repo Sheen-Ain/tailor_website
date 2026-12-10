@@ -77,3 +77,11 @@ html[dir='rtl'] .back-link .icon {
 .customer-detail__order {
     margin-bottom: 2rem;
 }
+
+.customer-detail__history-title { margin-top: 2rem; }
+.customer-detail__history { display: grid; gap: 0.6rem; }
+.customer-detail__history-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem 1rem; border:1px solid var(--color-line); border-radius:var(--radius); background:var(--color-white); color:inherit; }
+.customer-detail__history-row:hover { border-color:var(--color-brass); }
+.customer-detail__history-main, .customer-detail__history-meta { display:flex; align-items:center; gap:.8rem; }
+.customer-detail__history-main > span, .customer-detail__history-meta > span:not(.status), .customer-detail__history-empty { color:var(--color-ink-soft); }
+@media (max-width:700px) { .customer-detail__history-row, .customer-detail__history-main, .customer-detail__history-meta { align-items:flex-start; flex-direction:column; } }

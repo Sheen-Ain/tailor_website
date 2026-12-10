@@ -53,6 +53,7 @@ class CustomerController extends Controller
         return Page::render('modules.customers.show', [
             'customer' => $customer,
             'measurements' => $customer->measurements()->get()->keyBy('part'),
+            'orders' => $customer->orders()->with('items')->latest('created_at')->limit(20)->get(),
         ]);
     }
 

@@ -5,7 +5,7 @@ import { visit } from '../core/router.js';
 import { openModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
 
-let state = { step: 1, customer: null, measured: false, saving: false };
+let state = { step: 1, customer: null, measured: false, saving: false, editing: false };
 let searchTimer;
 
 const root = () => document.getElementById('order-flow');
@@ -215,7 +215,7 @@ function handleErrors(errors) {
 }
 
 async function resetFlow() {
-    const url = root().dataset.resetUrl;
+    const url = root().dataset.afterSaveUrl || root().dataset.resetUrl;
 
     history.replaceState({}, '', url);
     await visit(url, { push: false });
@@ -233,12 +233,18 @@ async function save() {
         customer_id: state.customer.id,
         items: selectedItems().map(({ garment, quantity, price }) => ({ garment, quantity, price })),
         delivery_date: q('#order-date').value,
-        advance: number(q('#order-advance').value) ?? 0,
         note: q('#order-note').value,
     };
 
+    if (!state.editing) {
+        body.advance = number(q('#order-advance').value) ?? 0;
+    }
+
     try {
-        const response = await ajax(root().dataset.storeUrl, { method: 'POST', body });
+        const response = await ajax(root().dataset.storeUrl, {
+            method: root().dataset.saveMethod || 'POST',
+            body,
+        });
         const result = await response.json();
 
         // The order is already saved, so a receipt problem must not look like a failed save
@@ -274,7 +280,13 @@ function initFlow() {
         return;
     }
 
-    state = { step: 1, customer: null, measured: false, saving: false };
+    state = {
+        step: 1,
+        customer: null,
+        measured: false,
+        saving: false,
+        editing: el.dataset.editing === '1',
+    };
     q('#order-date').min = isoDate(0);
     loadCustomers().catch(() => {});
 
@@ -293,6 +305,10 @@ document.addEventListener('click', async (event) => {
     const pick = event.target.closest('[data-pick-customer]');
 
     if (pick) {
+        if (state.editing && state.customer) {
+            return;
+        }
+
         pickCustomer(Number(pick.dataset.id), pick.dataset.name);
         return;
     }
@@ -395,7 +411,7 @@ document.addEventListener('change', (event) => {
 document.addEventListener('customer:saved', (event) => {
     const customer = event.detail;
 
-    if (root() && customer?.id) {
+    if (root() && customer?.id && !state.editing) {
         pickCustomer(customer.id, customer.name);
     }
 });

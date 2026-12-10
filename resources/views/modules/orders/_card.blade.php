@@ -79,6 +79,13 @@
         @endif
 
         <div class="order-card__tools">
+            @if ($order->status !== 'delivered')
+                <x-icon-button icon="pencil-simple"
+                               :label="__('orderlist.list.edit')"
+                               href="{{ route('orders.edit', $order) }}"
+                               data-nav />
+            @endif
+
             @if (in_array($order->status, ['cut', 'stitching', 'ready'], true))
                 <x-icon-button icon="arrow-counter-clockwise"
                                :label="__('orderlist.list.back_step')"

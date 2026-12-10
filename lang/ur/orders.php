@@ -2,6 +2,7 @@
 
 return [
     'title' => 'نیا آرڈر',
+    'edit_title' => 'آرڈر میں ترمیم',
     'steps' => [
         'customer' => 'گاہک',
         'garments' => 'کپڑے',
@@ -11,6 +12,7 @@ return [
     'next' => 'آگے',
     'back' => 'پیچھے',
     'save' => 'آرڈر محفوظ کریں',
+    'update' => 'آرڈر اپ ڈیٹ کریں',
     'change' => 'گاہک تبدیل کریں',
     'choose_customer' => 'یہ آرڈر کس کے لیے ہے؟',
     'new_customer' => 'نیا گاہک',
@@ -38,6 +40,8 @@ return [
     'note' => 'نوٹ (اختیاری)',
     'currency' => 'روپے',
     'saved' => 'آرڈر محفوظ ہو گیا',
+    'updated' => 'آرڈر اپ ڈیٹ ہو گیا',
+    'cannot_edit_delivered' => 'ڈیلیور شدہ آرڈر میں ترمیم نہیں ہو سکتی۔',
     'validation' => [
         'customer_required' => 'براہ کرم گاہک چنیں۔',
         'items_required' => 'براہ کرم کم از کم ایک کپڑا چنیں۔',

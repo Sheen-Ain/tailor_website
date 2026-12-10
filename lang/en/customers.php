@@ -18,6 +18,8 @@ return [
     'updated' => 'Customer updated',
     'deleted' => 'Customer deleted',
     'has_orders' => 'This customer has orders, so he cannot be deleted.',
+    'order_history' => 'Order history',
+    'no_orders' => 'No orders for this customer yet.',
     'validation' => [
         'name_required' => 'Please enter the customer name.',
         'name_max' => 'The name is too long.',

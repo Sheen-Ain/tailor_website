@@ -34,6 +34,7 @@ return [
         'tell_ready' => 'Tell customer',
         'remind' => 'Remind',
         'reprint' => 'Receipt',
+        'edit' => 'Edit order',
         'back_step' => 'Go back one step',
         'delete' => 'Delete order',
         'owed_total' => 'Total owed',

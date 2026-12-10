@@ -2,6 +2,7 @@
 
 return [
     'title' => 'New Order',
+    'edit_title' => 'Edit Order',
     'steps' => [
         'customer' => 'Customer',
         'garments' => 'Garments',
@@ -11,6 +12,7 @@ return [
     'next' => 'Next',
     'back' => 'Back',
     'save' => 'Save order',
+    'update' => 'Update order',
     'change' => 'Change customer',
     'choose_customer' => 'Who is this order for?',
     'new_customer' => 'New customer',
@@ -38,6 +40,8 @@ return [
     'note' => 'Note (optional)',
     'currency' => 'Rs',
     'saved' => 'Order saved',
+    'updated' => 'Order updated',
+    'cannot_edit_delivered' => 'A delivered order cannot be edited.',
     'validation' => [
         'customer_required' => 'Please choose a customer.',
         'items_required' => 'Please choose at least one garment.',

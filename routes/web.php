@@ -32,6 +32,8 @@ Route::get('/new-order', [OrderController::class, 'create'])->name('new-order');
 Route::get('/orders/customers', [OrderController::class, 'customers'])->name('orders.customers');
 Route::get('/orders/measurements', [OrderController::class, 'measurements'])->name('orders.measurements');
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+Route::get('/orders/{order}/edit', [OrderController::class, 'edit'])->whereNumber('order')->name('orders.edit');
+Route::put('/orders/{order}', [OrderController::class, 'update'])->whereNumber('order')->name('orders.update');
 Route::get('/orders/{order}/receipt', [OrderController::class, 'receipt'])->whereNumber('order')->name('orders.receipt');
 
 Route::get('/orders', [OrderController::class, 'index'])->name('orders');

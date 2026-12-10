@@ -52,5 +52,30 @@
                 </button>
             @endforeach
         </div>
+
+        <h3 class="section-title customer-detail__history-title">{{ __('customers.order_history') }}</h3>
+
+        @if ($orders->isEmpty())
+            <p class="customer-detail__history-empty">{{ __('customers.no_orders') }}</p>
+        @else
+            <div class="customer-detail__history">
+                @foreach ($orders as $order)
+                    <a class="customer-detail__history-row"
+                       href="{{ route('orders.receipt', $order) }}"
+                       data-receipt-open
+                       data-url="{{ route('orders.receipt', $order) }}">
+                        <span class="customer-detail__history-main">
+                            <strong dir="ltr">{{ $order->receipt_number }}</strong>
+                            <span>{{ $order->items->map(fn ($item) => __('orders.items.' . $item->garment) . ' × ' . $item->quantity)->join(' · ') }}</span>
+                        </span>
+                        <span class="customer-detail__history-meta">
+                            <span class="status status--{{ $order->status }}">{{ __('orderlist.status.' . $order->status) }}</span>
+                            <span dir="ltr">{{ $order->created_at->format('d-m-Y') }}</span>
+                            <strong>{{ number_format($order->total) }} {{ __('orders.currency') }}</strong>
+                        </span>
+                    </a>
+                @endforeach
+            </div>
+        @endif
     </section>
 @endsection
