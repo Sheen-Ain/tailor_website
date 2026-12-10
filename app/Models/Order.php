@@ -67,6 +67,22 @@ class Order extends Model
         return $this->total - $this->advance - $this->paid_later;
     }
 
+    public function scopeWorkFilter(Builder $query, string $filter): Builder
+    {
+        $query->where('status', '!=', 'delivered');
+        return match ($filter) {
+            'today' => $query->whereDate('delivery_date', today()),
+            'late' => $query->whereDate('delivery_date', '<', today()),
+            'attention' => $query->whereDate('delivery_date', '<=', today()),
+            default => $query,
+        };
+    }
+
+    public function scopeOwed(Builder $query): Builder
+    {
+        return $query->where('status', 'delivered')->whereRaw('(total - advance - paid_later) > 0');
+    }
+
     public function getReceiptNumberAttribute(): string
     {
         return 'GS-' . str_pad((string) $this->id, 4, '0', STR_PAD_LEFT);

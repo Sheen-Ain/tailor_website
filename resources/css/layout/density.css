@@ -1,0 +1,86 @@
+/* Shared desktop sizing, including the Home-specific shell. */
+body,
+body:has(.home) {
+    --sidebar-width: 218px;
+    font-size: 14px;
+}
+
+.sidebar,
+body:has(.home) .sidebar {
+    padding: 20px 12px 16px;
+    gap: 18px;
+    overflow-y: auto;
+}
+
+body:has(.home) .sidebar__brand {
+    padding: 0 4px 18px;
+    gap: 8px;
+}
+
+.sidebar__name,
+body:has(.home) .sidebar__name {
+    font-size: 17px;
+    white-space: normal;
+}
+
+body:has(.home) .sidebar__monogram {
+    width: 34px;
+    height: 34px;
+    font-size: 21px;
+    border-radius: 9px;
+}
+
+.sidebar__tagline,
+body:has(.home) .sidebar__tagline { font-size: 9px; }
+.sidebar__link,
+body:has(.home) .sidebar__link { padding: 10px 8px; gap: 10px; font-size: 14px; }
+.sidebar .icon { width: 20px; height: 20px; }
+.topbar,
+body:has(.home) .topbar { margin: 0 24px; padding: 12px 0; gap: 12px; }
+.language__button,
+body:has(.home) .language__button { padding: 8px 12px; font-size: 13px; }
+body:has(.home) .home-search { padding: 9px 12px; width: min(390px, 48%); }
+.home-search input { font: inherit; }
+body:has(.home) .home-alert { width: 38px; height: 38px; }
+#content,
+body:has(.home) #content { padding: 20px 24px; }
+.home > .dashboard-head { margin-bottom: 16px; }
+.home > .dashboard-head h2 { font-size: 25px; margin-top: 4px; }
+.home > .dashboard-head time { font-size: 13px; }
+.button,
+.home .button { font-size: 13px; padding: 9px 13px; min-height: 38px; gap: 8px; }
+.dashboard-totals { gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.dashboard-total { padding: 14px; gap: 12px; border-radius: 12px; }
+.dashboard-total strong { font-size: 28px; }
+.dashboard-total > div > span { font-size: 12px; }
+.dashboard-total__icon { width: 36px; height: 36px; border-radius: 10px; }
+.analytics { margin-top: 18px; }
+.analytics .tabs { margin: 0; }
+.analytics .tabs__link { padding: 8px 12px; font-size: 13px; }
+.analytics-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.analytics-stats > div { padding: 12px; }
+.analytics-stats strong { font-size: 21px; }
+.analytics-panel,
+.dashboard-section { padding: 16px; }
+.analytics-panel h3,
+.dashboard-section h3 { font-size: 18px; }
+.analytics-charts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+.value-line-chart { display: block; width: 100%; max-height: 240px; direction: ltr; }
+.value-line-chart text { font: 11px var(--font-body); fill: var(--color-ink-soft); }
+.value-line-chart a:focus circle,
+.value-line-chart a:hover circle { fill: var(--color-brass); stroke: var(--color-green); stroke-width: 2px; }
+.garment-pie { width: 130px; height: 130px; border-radius: 50%; margin: 10px auto 14px; }
+.pie-legend { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 6px 0; }
+.pie-legend > span:first-child { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.pie-legend strong { margin-inline-start: auto; white-space: nowrap; }
+@media (max-width: 1000px) {
+    .analytics-charts { grid-template-columns: minmax(0, 1fr); }
+    .dashboard-totals, .analytics-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+    body, body:has(.home) { --sidebar-width: 68px; }
+    .sidebar__brand, .sidebar__link > span { display: none; }
+    body:has(.home) .sidebar__brand { display: flex; }
+    body:has(.home) .home-search { width: 100%; }
+    #content, body:has(.home) #content { padding: 16px; }
+}

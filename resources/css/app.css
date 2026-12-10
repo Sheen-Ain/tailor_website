@@ -29,6 +29,8 @@
 @import './components/tabs.css';
 
 @import './pages/home.css';
+@import './pages/home-reference.css';
+@import './pages/analytics.css';
 @import './pages/customers.css';
 @import './pages/customer-detail.css';
 @import './pages/order.css';
@@ -38,3 +40,4 @@
 
 @import './print.css';
 @import './rtl.css';
+@import './layout/density.css';

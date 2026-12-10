@@ -17,6 +17,7 @@
 
         @if ($mode === 'orders')
             <nav class="tabs">
+                <a href="{{ route('orders', ['tab' => 'all']) }}" class="tabs__link {{ $tab === 'all' ? 'is-active' : '' }}" data-nav>{{ __('analytics.all_orders') }}</a>
                 <a href="{{ route('orders') }}"
                    class="tabs__link {{ $tab === 'active' ? 'is-active' : '' }}"
                    data-nav>{{ __('orderlist.tabs.active') }}</a>
@@ -26,6 +27,14 @@
             </nav>
         @endif
 
+            @if ($mode === 'orders' && $tab === 'active')
+                <nav class="tabs" aria-label="{{ __('dashboard.filters') }}">
+                    @foreach (['all', 'today', 'late', 'attention'] as $value)
+                        <a href="{{ route('orders', ['filter' => $value, 'q' => $term]) }}" data-nav data-order-filter
+                           class="tabs__link {{ $filter === $value ? 'is-active' : '' }}">{{ __('dashboard.' . $value) }}</a>
+                    @endforeach
+                </nav>
+            @endif
         <label class="search">
             <x-icon name="magnifying-glass" />
             <input type="search"
@@ -35,7 +44,8 @@
                    autocomplete="off"
                    value="{{ $term }}"
                    data-search-url="{{ route($mode) }}"
-                   data-tab="{{ $tab }}">
+                   data-tab="{{ $tab }}"
+                   data-filter="{{ $filter }}">
         </label>
 
         <div id="order-list" class="order-list">

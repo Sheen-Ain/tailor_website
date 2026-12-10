@@ -23,12 +23,15 @@ class OrderController extends Controller
 
     public function index(Request $request): Response|View
     {
-        $tab = $request->query('tab') === 'delivered' ? 'delivered' : 'active';
+        $tab = in_array($request->query('tab'), ['delivered', 'all'], true) ? $request->query('tab') : 'active';
 
         $query = $tab === 'delivered'
             ? Order::with('customer', 'items')->where('status', 'delivered')->latest('delivered_at')->limit(200)
-            : Order::with('customer', 'items')->where('status', '!=', 'delivered')->orderBy('delivery_date')->orderBy('id');
+            : Order::with('customer', 'items')->workFilter((string) $request->query('filter', 'all'))->orderBy('delivery_date')->orderBy('id');
 
+        if ($tab === 'all') {
+            $query = Order::with('customer', 'items')->latest('id');
+        }
         return $this->listing($request, $query, 'orders', $tab);
     }
 
@@ -42,8 +45,7 @@ class OrderController extends Controller
     public function owes(Request $request): Response|View
     {
         $query = Order::with('customer', 'items')
-            ->where('status', 'delivered')
-            ->whereRaw('(total - advance - paid_later) > 0')
+            ->owed()
             ->orderBy('delivered_at');
 
         return $this->listing($request, $query, 'owes', 'active');
@@ -357,8 +359,9 @@ class OrderController extends Controller
             'mode' => $mode,
             'tab' => $tab,
             'term' => $term,
+            'filter' => in_array($request->query('filter'), ['today', 'late', 'attention'], true) ? $request->query('filter') : 'all',
             'owedTotal' => $mode === 'owes'
-                ? (int) Order::where('status', 'delivered')->sum(DB::raw('total - advance - paid_later'))
+                ? (int) Order::owed()->sum(DB::raw('total - advance - paid_later'))
                 : 0,
         ];
 

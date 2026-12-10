@@ -22,7 +22,9 @@ function refresh() {
 
     const query = params.toString();
 
-    return visit(`${location.pathname}${query ? `?${query}` : ''}`, { push: false });
+    const url = `${location.pathname}${query ? `?${query}` : ''}`;
+    history.replaceState({}, '', url);
+    return visit(url, { push: false, preserveScroll: true });
 }
 
 async function loadOrders() {
@@ -34,13 +36,15 @@ async function loadOrders() {
     }
 
     const value = input.value;
-    const params = new URLSearchParams({ list: '1', q: value, tab: input.dataset.tab ?? 'active' });
+    const params = new URLSearchParams({ list: '1', q: value, tab: input.dataset.tab ?? 'active', filter: input.dataset.filter ?? 'all' });
     const response = await ajax(`${input.dataset.searchUrl}?${params}`, { loader: false });
     const html = await response.text();
 
     // Ignore this answer if he has typed something newer in the meantime
-    if (input.value === value) {
+    if (input.isConnected && input.value === value) {
         list.innerHTML = html;
+        params.delete('list');
+        history.replaceState({}, '', `${input.dataset.searchUrl}?${params}`);
     }
 }
 
@@ -62,6 +66,8 @@ document.addEventListener('click', async (event) => {
     const move = event.target.closest('[data-order-advance], [data-order-revert]');
 
     if (move) {
+        if (move.disabled) return;
+        move.disabled = true;
         try {
             const response = await ajax(move.dataset.url, { method: 'POST' });
 
@@ -69,6 +75,8 @@ document.addEventListener('click', async (event) => {
             await refresh();
         } catch (error) {
             await failed(error);
+        } finally {
+            move.disabled = false;
         }
 
         return;
@@ -120,6 +128,11 @@ document.addEventListener('click', async (event) => {
 
 document.addEventListener('input', (event) => {
     if (event.target.matches('#order-search')) {
+        document.querySelectorAll('[data-order-filter]').forEach((link) => {
+            const url = new URL(link.href);
+            url.searchParams.set('q', event.target.value);
+            link.href = url.toString();
+        });
         clearTimeout(searchTimer);
         searchTimer = setTimeout(() => loadOrders().catch(() => {}), 250);
         return;
@@ -139,6 +152,10 @@ document.addEventListener('submit', async (event) => {
     }
 
     event.preventDefault();
+    if (form.dataset.saving) return;
+    form.dataset.saving = '1';
+    const submit = form.querySelector('[type="submit"]');
+    submit.disabled = true;
     clearFieldErrors(form);
 
     try {
@@ -161,5 +178,8 @@ document.addEventListener('submit', async (event) => {
         }
 
         await failed(error);
+    } finally {
+        delete form.dataset.saving;
+        submit.disabled = false;
     }
 });

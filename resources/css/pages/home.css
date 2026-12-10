@@ -8,3 +8,103 @@
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: 1.25rem;
 }
+
+.dashboard-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.dashboard-head time {
+    color: var(--color-ink-soft);
+}
+
+.dashboard-totals {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.dashboard-total {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.dashboard-total strong {
+    font-size: 1.6rem;
+    color: var(--color-green);
+    overflow-wrap: anywhere;
+}
+
+.dashboard-total:hover {
+    border-color: var(--color-brass);
+}
+
+.dashboard-section {
+    margin-top: 2rem;
+}
+
+.dashboard-list {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.dashboard-order {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.dashboard-order__customer,
+.dashboard-order__facts {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.3rem;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-order__customer > span {
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+}
+
+.dashboard-order__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+@media (max-width: 1100px) {
+    .dashboard-totals {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dashboard-order {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .dashboard-order__actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-totals,
+    .dashboard-order {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

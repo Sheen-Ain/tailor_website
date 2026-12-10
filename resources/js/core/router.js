@@ -11,7 +11,8 @@ export function markActive(url) {
     });
 }
 
-export async function visit(url, { push = true } = {}) {
+export async function visit(url, { push = true, preserveScroll = false } = {}) {
+    const scrollY = window.scrollY;
     const content = document.getElementById('content');
     content.classList.add('is-loading');
 
@@ -31,7 +32,7 @@ export async function visit(url, { push = true } = {}) {
         }
 
         markActive(url);
-        window.scrollTo(0, 0);
+        window.scrollTo(0, preserveScroll ? scrollY : 0);
         document.dispatchEvent(new CustomEvent('page:loaded', { detail: { url } }));
     } catch (error) {
         content.innerHTML = `<p>${content.dataset.error}</p>`;
@@ -49,7 +50,7 @@ export function initRouter() {
         }
 
         event.preventDefault();
-        visit(link.href);
+        visit(link.getAttribute('href'));
     });
 
     window.addEventListener('popstate', () => visit(location.href, { push: false }));
