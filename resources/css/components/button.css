@@ -1,0 +1,58 @@
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.button .icon {
+    width: 1.3rem;
+    height: 1.3rem;
+}
+
+.button--primary {
+    background: var(--color-green);
+    color: var(--color-paper);
+}
+
+.button--primary:hover {
+    background: var(--color-green-light);
+}
+
+.button--secondary {
+    background: transparent;
+    border-color: var(--color-green);
+    color: var(--color-green);
+}
+
+.button--secondary:hover {
+    background: rgb(31 61 54 / 0.08);
+}
+
+.button--danger {
+    background: var(--color-brick);
+    color: var(--color-white);
+}
+
+.button--large {
+    min-height: 3.6rem;
+    padding: 0.9rem 2rem;
+    font-size: 1.15rem;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}

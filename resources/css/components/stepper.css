@@ -1,0 +1,51 @@
+.measure-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 1.25rem;
+}
+
+.stepper__control {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.stepper__button {
+    flex-shrink: 0;
+    width: 3rem;
+    min-height: 3.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    color: var(--color-green);
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.stepper__button:hover {
+    background: rgb(31 61 54 / 0.08);
+}
+
+.stepper__input {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0.25rem;
+    text-align: center;
+    direction: ltr;
+    font-size: 1.15rem;
+}
+
+.stepper__control .stepper__fraction {
+    flex-shrink: 0;
+    width: 5rem;
+    min-width: 0;
+    padding-inline: 0.4rem;
+    text-align: center;
+    direction: ltr;
+    font-size: 1.05rem;
+}
+
+@media (max-width: 40rem) {
+    .measure-grid {
+        grid-template-columns: 1fr;
+    }
+}

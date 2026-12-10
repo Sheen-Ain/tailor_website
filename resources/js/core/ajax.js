@@ -1,0 +1,38 @@
+import { showLoader, hideLoader } from '../components/loader.js';
+
+const csrfToken = () =>
+    document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+
+export async function ajax(url, { method = 'GET', body = null, loader = true } = {}) {
+    const headers = {
+        'X-Requested-With': 'XMLHttpRequest',
+        'X-CSRF-TOKEN': csrfToken(),
+        Accept: 'text/html, application/json',
+    };
+
+    const options = { method, headers, credentials: 'same-origin' };
+
+    if (body !== null) {
+        headers['Content-Type'] = 'application/json';
+        headers.Accept = 'application/json';
+        options.body = JSON.stringify(body);
+    }
+
+    if (loader) {
+        showLoader();
+    }
+
+    try {
+        const response = await fetch(url, options);
+
+        if (!response.ok) {
+            throw response;
+        }
+
+        return response;
+    } finally {
+        if (loader) {
+            hideLoader();
+        }
+    }
+}

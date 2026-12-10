@@ -1,0 +1,11 @@
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.page-head__title {
+    font-size: 2rem;
+}

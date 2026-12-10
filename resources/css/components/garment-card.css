@@ -1,0 +1,106 @@
+.garment-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.garment-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.garment-card:has(.garment-card__check:checked) {
+    border-color: var(--color-green);
+}
+
+.garment-card__pick {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+}
+
+.garment-card__check {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.garment-card__box {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.7rem;
+    height: 1.7rem;
+    border: 2px solid var(--color-line);
+    border-radius: 4px;
+    background: var(--color-white);
+    color: transparent;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.garment-card__box::after {
+    content: '✓';
+}
+
+.garment-card__check:checked + .garment-card__box {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: var(--color-paper);
+}
+
+.garment-card__check:focus-visible + .garment-card__box {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+}
+
+.garment-card__name {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+}
+
+.garment-card__detail {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    padding: 0 1.5rem 1.25rem;
+}
+
+.garment-card:has(.garment-card__check:checked) .garment-card__detail {
+    display: grid;
+}
+
+.qty {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.qty__button {
+    flex-shrink: 0;
+    width: 3.2rem;
+    min-height: 3.2rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    color: var(--color-green);
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.qty__button:hover {
+    background: rgb(31 61 54 / 0.08);
+}
+
+.qty__input {
+    min-width: 0;
+    text-align: center;
+    direction: ltr;
+    font-size: 1.15rem;
+}

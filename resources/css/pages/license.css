@@ -1,0 +1,31 @@
+.license-page {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+.license-card {
+    width: min(32rem, 100%);
+    padding: 2rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.license-card__title {
+    margin-bottom: 0.75rem;
+    font-size: 1.8rem;
+}
+
+.license-card__code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+}
+
+.license-card__contact {
+    margin: 1.5rem 0 0;
+    color: var(--color-ink-soft);
+}

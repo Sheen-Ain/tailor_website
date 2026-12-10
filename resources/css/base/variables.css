@@ -1,0 +1,17 @@
+:root {
+    --color-paper: #f7f1e6;
+    --color-ink: #2a2a26;
+    --color-ink-soft: #6b675c;
+    --color-green: #1f3d36;
+    --color-green-light: #2c524a;
+    --color-brass: #b8893b;
+    --color-brick: #a8432f;
+    --color-line: #ddd2bc;
+    --color-white: #ffffff;
+
+    --font-heading: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    --radius: 6px;
+    --sidebar-width: 250px;
+}

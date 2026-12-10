@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'title' => 'ماپ',
+    'save' => 'محفوظ ڪريو',
+    'cancel' => 'رد ڪريو',
+    'note' => 'نوٽ (اختياري)',
+    'saved' => 'ماپ محفوظ ٿي وئي',
+    'not_saved' => 'اڃا ماپ نه ورتي وئي',
+    'saved_count' => ':total مان :done ماپ محفوظ',
+    'unit_hint' => 'سڀ ماپ انچن ۾ آهن. پورو انگ لکو، پوءِ ڀاڱو چونڊيو.',
+    'parts' => [
+        'kameez' => 'قميص',
+        'shalwar' => 'شلوار',
+        'waistcoat' => 'واسڪوٽ',
+        'coat' => 'ڪوٽ',
+    ],
+    'fields' => [
+        'length' => 'ڊگھائي',
+        'chest' => 'ڇاتي',
+        'waist' => 'ڪمر',
+        'hip' => 'هپ',
+        'shoulder' => 'ڪلهو',
+        'sleeve' => 'آستين',
+        'collar' => 'گلو',
+        'cuff' => 'ڪف',
+        'daman' => 'دامن',
+        'thigh' => 'ران',
+        'bottom' => 'پائنچو',
+    ],
+    'options' => [
+        'collar_style' => ['label' => 'ڪالر جو قسم', 'values' => ['band' => 'بينڊ ڪالر', 'shirt' => 'شرٽ ڪالر']],
+        'sleeve_end' => ['label' => 'آستين جو ڇيڙو', 'values' => ['cuff' => 'ڪف', 'plain' => 'سادو']],
+        'front_pocket' => ['label' => 'سامهون کيسو', 'values' => ['yes' => 'ها', 'no' => 'نه']],
+        'side_pockets' => ['label' => 'پاسي وارا کيسا', 'values' => ['yes' => 'ها', 'no' => 'نه']],
+        'pocket' => ['label' => 'کيسو', 'values' => ['yes' => 'ها', 'no' => 'نه']],
+        'fitting' => ['label' => 'فٽنگ', 'values' => ['loose' => 'ڍرو', 'regular' => 'عام', 'slim' => 'سلم']],
+    ],
+    'validation' => [
+        'number' => 'مهرباني ڪري انگ لکو.',
+        'whole' => 'صرف پورا انچ لکو. ڀاڱو فهرست مان چونڊيو.',
+        'whole_missing' => 'پهرين پورا انچ لکو.',
+        'range' => 'هي ماپ غلط لڳي ٿو.',
+        'choice' => 'مهرباني ڪري هڪ چونڊيو.',
+        'note_max' => 'نوٽ تمام ڊگهو آهي.',
+    ],
+];

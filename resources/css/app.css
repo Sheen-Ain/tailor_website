@@ -1,0 +1,38 @@
+@import './base/fonts.css';
+@import './base/variables.css';
+@import './base/reset.css';
+@import './base/typography.css';
+
+@import './layout/shell.css';
+@import './layout/sidebar.css';
+@import './layout/topbar.css';
+
+@import './components/icon.css';
+@import './components/language-switch.css';
+@import './components/tile.css';
+@import './components/button.css';
+@import './components/toast.css';
+@import './components/modal.css';
+@import './components/loader.css';
+@import './components/page-head.css';
+@import './components/search.css';
+@import './components/field.css';
+@import './components/icon-button.css';
+@import './components/stepper.css';
+@import './components/chip.css';
+@import './components/wizard.css';
+@import './components/garment-card.css';
+@import './components/quick-pick.css';
+@import './components/receipt.css';
+@import './components/status.css';
+@import './components/tabs.css';
+
+@import './pages/home.css';
+@import './pages/customers.css';
+@import './pages/customer-detail.css';
+@import './pages/order.css';
+@import './pages/orders.css';
+@import './pages/license.css';
+
+@import './print.css';
+@import './rtl.css';

@@ -1,0 +1,37 @@
+.modal {
+    /* width: min(32rem, calc(100% - 2rem)); */
+    width: min(42rem, calc(100% - 2rem));
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+    color: var(--color-ink);
+}
+
+.modal::backdrop {
+    background: rgb(31 61 54 / 0.55);
+}
+
+.modal__body {
+    padding: 2rem;
+}
+
+.modal__title {
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+}
+
+.modal__message {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+}
+
+.modal__actions {
+    justify-content: flex-end;
+}
+
+.modal__hint {
+    margin: -0.25rem 0 1.25rem;
+    color: var(--color-ink-soft);
+}

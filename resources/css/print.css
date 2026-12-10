@@ -1,0 +1,42 @@
+@media print {
+    @page {
+        margin: 4mm;
+    }
+
+    body > *:not(#modal) {
+        display: none !important;
+    }
+
+    #modal {
+        position: absolute !important;
+        inset: 0 auto auto 0 !important;
+        width: auto;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        background: none;
+    }
+
+    #modal::backdrop {
+        display: none;
+    }
+
+    .modal__body {
+        padding: 0;
+    }
+
+    .receipt {
+        width: var(--receipt-width);
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .receipt-actions {
+        display: none !important;
+    }
+}

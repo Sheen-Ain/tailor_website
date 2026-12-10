@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'title' => 'Measurements',
+    'save' => 'Save',
+    'cancel' => 'Cancel',
+    'note' => 'Note (optional)',
+    'saved' => 'Measurements saved',
+    'not_saved' => 'Not measured yet',
+    'saved_count' => ':done of :total sizes saved',
+    'unit_hint' => 'All sizes are in inches. Enter the whole number, then choose the fraction.',
+    'parts' => [
+        'kameez' => 'Kameez',
+        'shalwar' => 'Shalwar',
+        'waistcoat' => 'Waistcoat',
+        'coat' => 'Coat',
+    ],
+    'fields' => [
+        'length' => 'Length',
+        'chest' => 'Chest',
+        'waist' => 'Waist',
+        'hip' => 'Hip',
+        'shoulder' => 'Shoulder',
+        'sleeve' => 'Sleeve',
+        'collar' => 'Collar',
+        'cuff' => 'Cuff',
+        'daman' => 'Daman (bottom width)',
+        'thigh' => 'Thigh',
+        'bottom' => 'Bottom (paincha)',
+    ],
+    'options' => [
+        'collar_style' => ['label' => 'Collar style', 'values' => ['band' => 'Band collar', 'shirt' => 'Shirt collar']],
+        'sleeve_end' => ['label' => 'Sleeve end', 'values' => ['cuff' => 'Cuff', 'plain' => 'Plain']],
+        'front_pocket' => ['label' => 'Front pocket', 'values' => ['yes' => 'Yes', 'no' => 'No']],
+        'side_pockets' => ['label' => 'Side pockets', 'values' => ['yes' => 'Yes', 'no' => 'No']],
+        'pocket' => ['label' => 'Pocket', 'values' => ['yes' => 'Yes', 'no' => 'No']],
+        'fitting' => ['label' => 'Fitting', 'values' => ['loose' => 'Loose', 'regular' => 'Regular', 'slim' => 'Slim']],
+    ],
+    'validation' => [
+        'number' => 'Please enter a number.',
+        'whole' => 'Please enter whole inches only. Choose the fraction from the list.',
+        'whole_missing' => 'Please enter the whole inches first.',
+        'range' => 'This size looks wrong.',
+        'choice' => 'Please choose one.',
+        'note_max' => 'The note is too long.',
+    ],
+];

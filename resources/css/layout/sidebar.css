@@ -1,0 +1,66 @@
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.75rem 1rem;
+    background: var(--color-green);
+    color: var(--color-paper);
+}
+
+.sidebar__brand {
+    display: block;
+    padding: 0 0.75rem;
+}
+
+.sidebar__name {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+}
+
+.sidebar__tagline {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-brass);
+}
+
+html[lang='en'] .sidebar__tagline {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.sidebar__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.8rem 0.75rem;
+    border-inline-start: 3px solid transparent;
+    border-radius: var(--radius);
+    color: rgb(247 241 230 / 0.8);
+}
+
+.sidebar__link:hover {
+    background: var(--color-green-light);
+    color: var(--color-paper);
+}
+
+.sidebar__link.is-active {
+    background: var(--color-green-light);
+    border-inline-start-color: var(--color-brass);
+    color: var(--color-white);
+}
+
+.sidebar .icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    flex-shrink: 0;
+}

@@ -1,0 +1,1 @@
+<button type="button" {{ $attributes->class('quick-pick') }}>{{ $slot }}</button>

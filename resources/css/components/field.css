@@ -1,0 +1,45 @@
+.field {
+    margin-bottom: 1.25rem;
+}
+
+.field__label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.field__input {
+    width: 100%;
+    min-height: 3.2rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    font: inherit;
+    color: var(--color-ink);
+}
+
+.field__input:focus {
+    outline: none;
+    border-color: var(--color-green);
+}
+
+.field__input.is-invalid {
+    border-color: var(--color-brick);
+}
+
+.field__input[type='tel'] {
+    direction: ltr;
+    text-align: start;
+}
+
+textarea.field__input {
+    resize: vertical;
+}
+
+.field__error {
+    min-height: 1.2em;
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+    color: var(--color-brick);
+}

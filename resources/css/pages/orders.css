@@ -1,0 +1,96 @@
+.order-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+}
+
+.orders__owed {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.order-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--color-line);
+    border-inline-start: 4px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-white);
+}
+
+.order-card--cut,
+.order-card--stitching {
+    border-inline-start-color: var(--color-brass);
+}
+
+.order-card--ready,
+.order-card--delivered {
+    border-inline-start-color: var(--color-green);
+}
+
+.order-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--color-ink-soft);
+}
+
+.order-card__customer {
+    font-size: 1.4rem;
+}
+
+.order-card__items {
+    margin: 0;
+    color: var(--color-ink-soft);
+}
+
+.order-card__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    margin: 0.4rem 0 0.2rem;
+}
+
+.order-card__facts dt {
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+}
+
+.order-card__facts dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.order-card__facts .is-overdue dd {
+    color: var(--color-brick);
+}
+
+.order-card__late {
+    margin-inline-start: 0.4rem;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-brick);
+    color: var(--color-white);
+    font-size: 0.8rem;
+}
+
+.order-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+}
+
+.order-card__tools {
+    display: flex;
+    gap: 0.4rem;
+    margin-inline-start: auto;
+}
+
+.payment-summary {
+    margin: 0 0 1.25rem;
+}

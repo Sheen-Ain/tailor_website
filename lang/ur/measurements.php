@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'title' => 'ناپ',
+    'save' => 'محفوظ کریں',
+    'cancel' => 'منسوخ کریں',
+    'note' => 'نوٹ (اختیاری)',
+    'saved' => 'ناپ محفوظ ہو گئی',
+    'not_saved' => 'ابھی ناپ نہیں لی گئی',
+    'saved_count' => ':total میں سے :done ناپ محفوظ',
+    'unit_hint' => 'تمام ناپ انچ میں ہیں۔ پورا عدد لکھیں، پھر کسر چنیں۔',
+    'parts' => [
+        'kameez' => 'قمیض',
+        'shalwar' => 'شلوار',
+        'waistcoat' => 'ویسٹ کوٹ',
+        'coat' => 'کوٹ',
+    ],
+    'fields' => [
+        'length' => 'لمبائی',
+        'chest' => 'چھاتی',
+        'waist' => 'کمر',
+        'hip' => 'ہپ',
+        'shoulder' => 'کندھا',
+        'sleeve' => 'آستین',
+        'collar' => 'گلا',
+        'cuff' => 'کف',
+        'daman' => 'دامن',
+        'thigh' => 'ران',
+        'bottom' => 'پائنچہ',
+    ],
+    'options' => [
+        'collar_style' => ['label' => 'کالر کی قسم', 'values' => ['band' => 'بینڈ کالر', 'shirt' => 'شرٹ کالر']],
+        'sleeve_end' => ['label' => 'آستین کا سرا', 'values' => ['cuff' => 'کف', 'plain' => 'سادہ']],
+        'front_pocket' => ['label' => 'سامنے کی جیب', 'values' => ['yes' => 'ہاں', 'no' => 'نہیں']],
+        'side_pockets' => ['label' => 'سائیڈ جیبیں', 'values' => ['yes' => 'ہاں', 'no' => 'نہیں']],
+        'pocket' => ['label' => 'جیب', 'values' => ['yes' => 'ہاں', 'no' => 'نہیں']],
+        'fitting' => ['label' => 'فٹنگ', 'values' => ['loose' => 'ڈھیلی', 'regular' => 'عام', 'slim' => 'سلم']],
+    ],
+    'validation' => [
+        'number' => 'براہ کرم نمبر لکھیں۔',
+        'whole' => 'صرف پورے انچ لکھیں۔ کسر فہرست سے چنیں۔',
+        'whole_missing' => 'پہلے پورے انچ لکھیں۔',
+        'range' => 'یہ ناپ غلط لگ رہی ہے۔',
+        'choice' => 'براہ کرم ایک چنیں۔',
+        'note_max' => 'نوٹ بہت لمبا ہے۔',
+    ],
+];

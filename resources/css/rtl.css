@@ -1,0 +1,14 @@
+html[lang='ur'] {
+    --font-heading: 'Noto Nastaliq Urdu', serif;
+    --font-body: 'Noto Nastaliq Urdu', serif;
+}
+
+html[lang='sd'] {
+    --font-heading: 'Noto Naskh Arabic', serif;
+    --font-body: 'Noto Naskh Arabic', serif;
+}
+
+/* Nastaliq script needs extra line height or the letters collide */
+html[lang='ur'] body {
+    line-height: 2.1;
+}

@@ -1,0 +1,21 @@
+.tabs {
+    display: inline-flex;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+.tabs__link {
+    padding: 0.65rem 1.5rem;
+    color: var(--color-ink-soft);
+}
+
+.tabs__link + .tabs__link {
+    border-inline-start: 1px solid var(--color-line);
+}
+
+.tabs__link.is-active {
+    background: var(--color-green);
+    color: var(--color-paper);
+}

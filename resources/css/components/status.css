@@ -1,0 +1,27 @@
+.status {
+    padding: 0.2rem 0.8rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink-soft);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status--cut,
+.status--stitching {
+    border-color: var(--color-brass);
+    color: #7a5a1f;
+}
+
+.status--ready {
+    border-color: var(--color-green);
+    background: var(--color-green);
+    color: var(--color-paper);
+}
+
+.status--delivered {
+    border-color: var(--color-green);
+    color: var(--color-green);
+}
