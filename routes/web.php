@@ -48,12 +48,9 @@ Route::post('/orders/{order}/deliver', [OrderController::class, 'deliver'])->whe
 Route::post('/orders/{order}/collect', [OrderController::class, 'collect'])->whereNumber('order')->name('orders.collect');
 Route::delete('/orders/{order}', [OrderController::class, 'destroy'])->whereNumber('order')->name('orders.destroy');
 
-// Placeholder page, replaced by the real settings module later.
-foreach (['settings'] as $page) {
-    Route::get("/{$page}", [PageController::class, 'soon'])
-        ->defaults('page', $page)
-        ->name($page);
-}
+Route::get('/settings', [\App\Http\Controllers\SettingsController::class, 'index'])->name('settings');
+Route::get('/settings/backup', [\App\Http\Controllers\SettingsController::class, 'download'])->name('settings.backup');
+Route::post('/settings/restore', [\App\Http\Controllers\SettingsController::class, 'restore'])->name('settings.restore');
 
 Route::post('/locale', [LocaleController::class, 'update'])->name('locale.update');
 

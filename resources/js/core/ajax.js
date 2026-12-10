@@ -13,9 +13,13 @@ export async function ajax(url, { method = 'GET', body = null, loader = true } =
     const options = { method, headers, credentials: 'same-origin' };
 
     if (body !== null) {
-        headers['Content-Type'] = 'application/json';
         headers.Accept = 'application/json';
-        options.body = JSON.stringify(body);
+        if (body instanceof FormData) {
+            options.body = body;
+        } else {
+            headers['Content-Type'] = 'application/json';
+            options.body = JSON.stringify(body);
+        }
     }
 
     if (loader) {

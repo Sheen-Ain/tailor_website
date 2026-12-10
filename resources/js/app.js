@@ -7,6 +7,7 @@ import './modules/order.js';
 import './modules/receipt.js';
 import './modules/orders-list.js';
 import './modules/license.js';
+import './modules/settings.js';
 
 initRouter();
 initLanguage();
