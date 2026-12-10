@@ -11,6 +11,22 @@ export async function openReceipt(url) {
 }
 
 document.addEventListener('click', async (event) => {
+    if (event.target.closest('[data-measurements-print]')) {
+        window.print();
+        return;
+    }
+
+    const slip = event.target.closest('[data-measurements-preview]');
+    if (slip) {
+        try {
+            const response = await ajax(slip.dataset.url);
+            openModal(await response.text());
+        } catch (error) {
+            showToast(t('something_wrong'), 'error');
+        }
+        return;
+    }
+
     if (event.target.closest('[data-receipt-print]')) {
         window.print();
         return;
@@ -22,9 +38,12 @@ document.addEventListener('click', async (event) => {
         return;
     }
 
+    event.preventDefault();
+
     try {
         await openReceipt(opener.dataset.url);
     } catch (error) {
         showToast(t('something_wrong'), 'error');
     }
 });
+

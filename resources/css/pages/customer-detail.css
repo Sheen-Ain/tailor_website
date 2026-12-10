@@ -78,6 +78,19 @@ html[dir='rtl'] .back-link .icon {
     margin-bottom: 2rem;
 }
 
+.customer-detail__measurements-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.customer-detail__measurements-head .section-title {
+    margin: 0;
+}
+
 .customer-detail__history-title { margin-top: 2rem; }
 .customer-detail__history { display: grid; gap: 0.6rem; }
 .customer-detail__history-row { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.9rem 1rem; border:1px solid var(--color-line); border-radius:var(--radius); background:var(--color-white); color:inherit; }

@@ -57,6 +57,14 @@ class CustomerController extends Controller
         ]);
     }
 
+    public function measurementSlip(Customer $customer): View
+    {
+        return view('modules.customers._measurement_slip', [
+            'customer' => $customer,
+            'measurements' => $customer->measurements()->get()->keyBy('part'),
+        ]);
+    }
+
     public function edit(Customer $customer): View
     {
         return view('modules.customers._form', ['customer' => $customer]);

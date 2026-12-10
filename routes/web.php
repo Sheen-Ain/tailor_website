@@ -15,6 +15,7 @@ Route::get('/customers/search', [CustomerController::class, 'search'])->name('cu
 Route::get('/customers/create', [CustomerController::class, 'create'])->name('customers.create');
 Route::post('/customers', [CustomerController::class, 'store'])->name('customers.store');
 Route::get('/customers/{customer}', [CustomerController::class, 'show'])->whereNumber('customer')->name('customers.show');
+Route::get('/customers/{customer}/measurements-slip', [CustomerController::class, 'measurementSlip'])->whereNumber('customer')->name('customers.measurement-slip');
 Route::get('/customers/{customer}/edit', [CustomerController::class, 'edit'])->name('customers.edit');
 Route::put('/customers/{customer}', [CustomerController::class, 'update'])->name('customers.update');
 Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])->name('customers.destroy');

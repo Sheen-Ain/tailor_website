@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'print_slip' => 'ماپ جي پرچي پرنٽ ڪريو',
+    'slip_date' => 'تاريخ',
+    'inches' => 'انچ',
     'title' => 'ماپ',
     'save' => 'محفوظ ڪريو',
     'cancel' => 'رد ڪريو',

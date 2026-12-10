@@ -1,0 +1,49 @@
+.measurement-slip__header {
+    padding-bottom: 0.6rem;
+    text-align: center;
+    border-bottom: 1px dashed #000;
+    overflow-wrap: anywhere;
+}
+
+.measurement-slip__header h1 {
+    font-size: 1.2rem;
+}
+
+.measurement-slip__header h2 {
+    font-size: 1rem;
+    margin: 0.25rem 0;
+}
+
+.measurement-slip__part {
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed #000;
+}
+
+.measurement-slip__part h3 {
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+    break-after: avoid;
+}
+
+.measurement-slip__part dl > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    break-inside: avoid;
+}
+
+.measurement-slip__part dt {
+    overflow-wrap: anywhere;
+}
+
+.measurement-slip__part dd {
+    flex-shrink: 0;
+    font-weight: 600;
+}
+
+.measurement-slip__part p {
+    margin-top: 0.2rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}

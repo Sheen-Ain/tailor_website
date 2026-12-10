@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'print_slip' => 'Print measurement slip',
+    'slip_date' => 'Recorded on',
+    'inches' => 'in',
     'title' => 'Measurements',
     'save' => 'Save',
     'cancel' => 'Cancel',

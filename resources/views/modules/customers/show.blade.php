@@ -31,7 +31,15 @@
             <span>{{ __('orders.title') }}</span>
         </a>
 
-        <h3 class="section-title">{{ __('measurements.title') }}</h3>
+        <div class="customer-detail__measurements-head">
+            <h3 class="section-title">{{ __('measurements.title') }}</h3>
+            @if ($measurements->isNotEmpty())
+                <x-button variant="secondary" icon="printer"
+                          data-measurements-preview data-url="{{ route('customers.measurement-slip', $customer) }}">
+                    {{ __('measurements.print_slip') }}
+                </x-button>
+            @endif
+        </div>
 
         <div class="part-grid">
             @foreach (config('garments.parts') as $part => $config)
