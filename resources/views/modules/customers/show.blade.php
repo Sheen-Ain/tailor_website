@@ -24,12 +24,12 @@
             </div>
         </header>
 
-        <a href="{{ route('new-order', ['customer' => $customer->id]) }}"
+        <button type="button" data-url="{{ route('customers.order', $customer) }}"
            class="button button--primary button--large customer-detail__order"
-           data-nav>
+           data-order-create>
             <x-icon name="plus-circle" />
             <span>{{ __('orders.title') }}</span>
-        </a>
+        </button>
 
         <div class="customer-detail__measurements-head">
             <h3 class="section-title">{{ __('measurements.title') }}</h3>

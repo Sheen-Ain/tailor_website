@@ -51,10 +51,10 @@ class OrderController extends Controller
         return $this->listing($request, $query, 'owes', 'active');
     }
 
-    public function create(Request $request): Response
+    public function create(Customer $customer): View
     {
-        return Page::render('modules.orders.create', [
-            'customer' => Customer::find($request->query('customer')),
+        return view('modules.orders._wizard', [
+            'customer' => $customer,
             'editOrder' => null,
         ]);
     }
@@ -66,13 +66,6 @@ class OrderController extends Controller
         return Page::render('modules.orders.create', [
             'customer' => $order->customer,
             'editOrder' => $order->load('items'),
-        ]);
-    }
-
-    public function customers(Request $request): View
-    {
-        return view('modules.orders._customer_rows', [
-            'customers' => Customer::search($request->query('q'))->latest('id')->limit(30)->get(),
         ]);
     }
 

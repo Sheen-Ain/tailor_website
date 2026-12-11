@@ -4,7 +4,6 @@
     $jsLang = require lang_path("{$locale}/js.php");
     $nav = [
         ['home', 'house'],
-        ['new-order', 'plus-circle'],
         ['customers', 'users'],
         ['orders', 'package'],
         ['ready', 'check-circle'],

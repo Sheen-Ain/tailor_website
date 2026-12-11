@@ -7,7 +7,7 @@
         <header class="dashboard-head">
             <div><time>{{ today()->locale(app()->getLocale())->translatedFormat('l, j F Y') }}</time><h2>{{ __('analytics.title') }}</h2></div>
             <div class="button-row">
-                <a class="button button--primary" href="{{ route('new-order') }}" data-nav><x-icon name="plus-circle" />{{ __('ui.nav.new-order') }}</a>
+                <a class="button button--primary" href="{{ route('customers') }}" data-nav><x-icon name="plus-circle" />{{ __('ui.nav.new-order') }}</a>
                 <a class="button button--secondary" href="{{ route('customers') }}" data-nav><x-icon name="users" />{{ __('dashboard.find_customer') }}</a>
             </div>
         </header>
@@ -37,7 +37,7 @@
                             <h4>{{ __('dashboard.clear_' . $section) }}</h4>
                             <p>{{ __('dashboard.empty_' . $section) }}</p>
                             @if ($section === 'work')
-                                <a href="{{ route('new-order') }}" class="button button--primary" data-nav><x-icon name="plus-circle" />{{ __('dashboard.add_order') }}</a>
+                                <a href="{{ route('customers') }}" class="button button--primary" data-nav><x-icon name="plus-circle" />{{ __('dashboard.add_order') }}</a>
                             @endif
                         </div>
                     @endforelse

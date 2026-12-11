@@ -9,10 +9,16 @@ document.addEventListener('click', async (event) => {
     const card = event.target.closest('[data-measure-edit]');
 
     if (card) {
-        const response = await ajax(card.dataset.url);
-
-        openModal(await response.text());
-        document.querySelector('#measurement-form .stepper__input')?.focus();
+        const wizard = card.closest('#order-flow');
+        try {
+            const response = await ajax(card.dataset.url);
+            const html = await response.text();
+            if (!card.isConnected) return;
+            openModal(html, { preserve: Boolean(wizard?.closest('dialog')) });
+            document.querySelector('#measurement-form .stepper__input')?.focus();
+        } catch (error) {
+            showToast(t('something_wrong'), 'error');
+        }
         return;
     }
 
@@ -37,6 +43,8 @@ document.addEventListener('submit', async (event) => {
     }
 
     event.preventDefault();
+    if (form.dataset.saving === '1') return;
+    form.dataset.saving = '1';
     clearFieldErrors(form);
 
     try {
@@ -46,6 +54,7 @@ document.addEventListener('submit', async (event) => {
         });
         const result = await response.json();
 
+        delete form.dataset.saving;
         closeModal();
         showToast(result.message);
         if (document.getElementById('order-flow')) {
@@ -59,6 +68,8 @@ document.addEventListener('submit', async (event) => {
         } else {
             showToast(t('something_wrong'), 'error');
         }
+    } finally {
+        delete form.dataset.saving;
     }
 });
 

@@ -2,11 +2,11 @@ import { ajax } from '../core/ajax.js';
 import { t } from '../core/lang.js';
 import { clearFieldErrors, showFieldErrors } from '../core/forms.js';
 import { visit } from '../core/router.js';
-import { openModal } from '../components/modal.js';
+import { openModal, closeModal } from '../components/modal.js';
 import { showToast } from '../components/toast.js';
 
 let state = { step: 1, customer: null, measured: false, saving: false, editing: false };
-let searchTimer;
+let opening = false;
 
 const root = () => document.getElementById('order-flow');
 const q = (selector) => root().querySelector(selector);
@@ -98,15 +98,15 @@ function markQuickPicks() {
 function refresh() {
     const next = q('[data-wizard-next]');
 
-    if (state.step === 2) {
+    if (state.step === 1) {
         next.disabled = !itemsValid();
     }
 
-    if (state.step === 3) {
+    if (state.step === 2) {
         next.disabled = !state.measured;
     }
 
-    if (state.step === 4) {
+    if (state.step === 3) {
         renderSummary();
         markQuickPicks();
     }
@@ -124,35 +124,19 @@ function showStep(step) {
 
         tab.classList.toggle('is-current', number === step);
         tab.classList.toggle('is-done', number < step);
+        if (number === step) tab.setAttribute('aria-current', 'step');
+        else tab.removeAttribute('aria-current');
     });
 
     q('[data-wizard-back]').hidden = step === 1;
-    q('[data-wizard-next]').hidden = step === 1 || step === 4;
-    q('[data-wizard-save]').hidden = step !== 4;
+    q('[data-wizard-next]').hidden = step === 3;
+    q('[data-wizard-save]').hidden = step !== 3;
     q('#order-who').hidden = state.customer === null;
 
     refresh();
-    window.scrollTo(0, 0);
-}
-
-async function loadCustomers() {
-    const input = q('#order-customer-search');
-    const value = input.value;
-    const response = await ajax(`${root().dataset.customersUrl}?q=${encodeURIComponent(value)}`, {
-        loader: false,
-    });
-    const html = await response.text();
-
-    if (root() && input.value === value) {
-        q('#order-customer-list').innerHTML = html;
-    }
-}
-
-function pickCustomer(id, name) {
-    state.customer = { id, name };
-    state.measured = false;
-    q('#order-who-name').textContent = name;
-    showStep(2);
+    const modal = root().closest('dialog');
+    if (modal) modal.scrollTop = 0;
+    else window.scrollTo(0, 0);
 }
 
 function updateMeasured() {
@@ -163,6 +147,7 @@ function updateMeasured() {
 }
 
 async function loadMeasurements() {
+    const flow = root();
     const params = new URLSearchParams({ customer: state.customer.id });
 
     selectedItems().forEach((item) => params.append('items[]', item.garment));
@@ -170,23 +155,24 @@ async function loadMeasurements() {
     const response = await ajax(`${root().dataset.measureUrl}?${params}`);
     const html = await response.text();
 
-    if (root()) {
+    if (root() === flow) {
         q('#order-measurements').innerHTML = html;
         updateMeasured();
     }
 }
 
 async function goNext() {
-    const next = Math.min(4, state.step + 1);
+    if (state.saving || (state.step === 1 && !itemsValid()) || (state.step === 2 && !state.measured)) return;
+    const next = Math.min(3, state.step + 1);
 
-    if (next === 3) {
+    if (next === 2) {
         state.measured = false;
         q('#order-measurements').innerHTML = '';
     }
 
     showStep(next);
 
-    if (next === 3) {
+    if (next === 2) {
         try {
             await loadMeasurements();
         } catch (error) {
@@ -206,7 +192,7 @@ function handleErrors(errors) {
 
     showFieldErrors(root(), merged);
 
-    const stepFor = { customer_id: 1, items: 2 };
+    const stepFor = { customer_id: 1, items: 1, delivery_date: 3, advance: 3, note: 3 };
     const target = stepFor[Object.keys(merged)[0]];
 
     if (target && target !== state.step) {
@@ -215,18 +201,19 @@ function handleErrors(errors) {
 }
 
 async function resetFlow() {
-    const url = root().dataset.afterSaveUrl || root().dataset.resetUrl;
-
-    history.replaceState({}, '', url);
-    await visit(url, { push: false });
+    const url = root().dataset.afterSaveUrl;
+    if (root().closest('dialog')) closeModal();
+    await visit(url, { push: location.pathname !== new URL(url).pathname, preserveScroll: true });
 }
 
 async function save() {
-    if (state.saving) {
+    if (state.saving || state.step !== 3 || !itemsValid() || !state.measured) {
         return;
     }
 
     state.saving = true;
+    root().dataset.saving = '1';
+    qa('button').forEach((button) => { button.disabled = true; });
     clearFieldErrors(root());
 
     const body = {
@@ -257,6 +244,7 @@ async function save() {
         }
 
         showToast(result.message);
+        delete root().dataset.saving;
         await resetFlow();
 
         if (receiptHtml) {
@@ -270,6 +258,11 @@ async function save() {
         }
     } finally {
         state.saving = false;
+        if (root()) {
+            delete root().dataset.saving;
+            qa('button').forEach((button) => { button.disabled = false; });
+            refresh();
+        }
     }
 }
 
@@ -282,47 +275,36 @@ function initFlow() {
 
     state = {
         step: 1,
-        customer: null,
+        customer: { id: Number(el.dataset.customerId), name: el.dataset.customerName },
         measured: false,
         saving: false,
         editing: el.dataset.editing === '1',
     };
-    q('#order-date').min = isoDate(0);
-    loadCustomers().catch(() => {});
-
-    if (el.dataset.customerId) {
-        pickCustomer(Number(el.dataset.customerId), el.dataset.customerName);
-    } else {
-        showStep(1);
-    }
+    if (!state.editing) q('#order-date').min = isoDate(0);
+    q('#order-who-name').textContent = state.customer.name;
+    showStep(1);
 }
 
 document.addEventListener('click', async (event) => {
-    if (!root()) {
-        return;
-    }
-
-    const pick = event.target.closest('[data-pick-customer]');
-
-    if (pick) {
-        if (state.editing && state.customer) {
-            return;
+    const create = event.target.closest('[data-order-create]');
+    if (create) {
+        event.preventDefault();
+        if (opening) return;
+        opening = true;
+        create.disabled = true;
+        try {
+            const response = await ajax(create.dataset.url);
+            openModal(await response.text());
+            initFlow();
+        } catch (error) {
+            showToast(t('something_wrong'), 'error');
+        } finally {
+            opening = false;
+            create.disabled = false;
         }
-
-        pickCustomer(Number(pick.dataset.id), pick.dataset.name);
         return;
     }
-
-    if (event.target.closest('[data-order-new-customer]')) {
-        const response = await ajax(root().dataset.customerCreateUrl);
-
-        openModal(await response.text());
-        document.getElementById('customer-name')?.focus();
-        return;
-    }
-
-    if (event.target.closest('[data-order-change-customer]')) {
-        showStep(1);
+    if (!root()) {
         return;
     }
 
@@ -375,12 +357,6 @@ document.addEventListener('input', (event) => {
 
     const target = event.target;
 
-    if (target.matches('#order-customer-search')) {
-        clearTimeout(searchTimer);
-        searchTimer = setTimeout(() => loadCustomers().catch(() => {}), 250);
-        return;
-    }
-
     if (target.matches('.garment-card [data-field], #order-advance')) {
         target.value = target.value.replace(/\D/g, '');
         refresh();
@@ -408,17 +384,11 @@ document.addEventListener('change', (event) => {
     refresh();
 });
 
-document.addEventListener('customer:saved', (event) => {
-    const customer = event.detail;
-
-    if (root() && customer?.id && !state.editing) {
-        pickCustomer(customer.id, customer.name);
-    }
-});
-
 document.addEventListener('measurements:saved', () => {
     if (root()) {
-        loadMeasurements().catch(() => {});
+        state.measured = false;
+        refresh();
+        loadMeasurements().catch(() => showToast(t('something_wrong'), 'error'));
     }
 });
 
