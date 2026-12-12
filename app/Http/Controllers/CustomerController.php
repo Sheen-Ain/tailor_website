@@ -50,6 +50,8 @@ class CustomerController extends Controller
 
     public function show(Customer $customer): Response
     {
+        $customer->loadCount('orders')->loadSum('orders', 'total')->loadMax('orders', 'created_at');
+
         return Page::render('modules.customers.show', [
             'customer' => $customer,
             'measurements' => $customer->measurements()->get()->keyBy('part'),

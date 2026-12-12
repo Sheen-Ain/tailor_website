@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'photo' => ':garment photo',
+    'complete' => 'Complete',
+    'add' => 'Add measurements',
+    'missing' => '{1} :count size missing|[2,*] :count sizes missing',
     'print_slip' => 'Print measurement slip',
     'slip_date' => 'Recorded on',
     'inches' => 'in',

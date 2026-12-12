@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'orders_count' => 'آرڈرز',
+    'last_order' => 'آخری آرڈر',
+    'total_billed' => 'کل بل',
     'add' => 'نیا گاہک شامل کریں',
     'edit_title' => 'گاہک میں تبدیلی',
     'save' => 'محفوظ کریں',

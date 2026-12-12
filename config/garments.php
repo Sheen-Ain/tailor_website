@@ -36,6 +36,7 @@ return [
 
     'parts' => [
         'kameez' => [
+            'image' => 'images/garments/kameez.png',
             'fields' => ['length', 'chest', 'waist', 'hip', 'shoulder', 'sleeve', 'collar', 'cuff', 'daman'],
             'options' => [
                 'collar_style' => ['band', 'shirt'],
@@ -46,6 +47,7 @@ return [
             ],
         ],
         'shalwar' => [
+            'image' => 'images/garments/shalwar.png',
             'fields' => ['length', 'waist', 'thigh', 'bottom'],
             'options' => [
                 'pocket' => ['yes', 'no'],
@@ -53,12 +55,14 @@ return [
             ],
         ],
         'waistcoat' => [
+            'image' => 'images/garments/waistcoat.png',
             'fields' => ['length', 'chest', 'waist', 'shoulder'],
             'options' => [
                 'fitting' => ['loose', 'regular', 'slim'],
             ],
         ],
         'coat' => [
+            'image' => 'images/garments/coat.png',
             'fields' => ['length', 'chest', 'waist', 'hip', 'shoulder', 'sleeve'],
             'options' => [
                 'fitting' => ['loose', 'regular', 'slim'],

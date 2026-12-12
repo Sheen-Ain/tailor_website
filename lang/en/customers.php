@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'orders_count' => 'Orders',
+    'last_order' => 'Last order',
+    'total_billed' => 'Total billed',
     'add' => 'Add Customer',
     'edit_title' => 'Edit Customer',
     'save' => 'Save',

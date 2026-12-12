@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'photo' => ':garment جي تصوير',
+    'complete' => 'مڪمل',
+    'add' => 'ماپون شامل ڪريو',
+    'missing' => ':count ماپون باقي آهن',
     'print_slip' => 'ماپ جي پرچي پرنٽ ڪريو',
     'slip_date' => 'تاريخ',
     'inches' => 'انچ',

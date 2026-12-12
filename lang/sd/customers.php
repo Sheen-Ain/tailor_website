@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'orders_count' => 'آرڊر',
+    'last_order' => 'آخري آرڊر',
+    'total_billed' => 'ڪل بل',
     'add' => 'نئون گراهڪ شامل ڪريو',
     'edit_title' => 'گراهڪ ۾ تبديلي',
     'save' => 'محفوظ ڪريو',

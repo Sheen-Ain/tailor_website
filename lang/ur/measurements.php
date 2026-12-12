@@ -1,6 +1,10 @@
 <?php
 
 return [
+    'photo' => ':garment کی تصویر',
+    'complete' => 'مکمل',
+    'add' => 'ناپ شامل کریں',
+    'missing' => ':count ناپ باقی ہیں',
     'print_slip' => 'پیمائش کی پرچی پرنٹ کریں',
     'slip_date' => 'تاریخ',
     'inches' => 'انچ',
