@@ -9,6 +9,7 @@ import './modules/orders-list.js';
 import './modules/license.js';
 import './modules/home.js';
 import './modules/settings.js';
+import './modules/team.js';
 
 initRouter();
 initLanguage();

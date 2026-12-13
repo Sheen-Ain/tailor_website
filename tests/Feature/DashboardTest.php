@@ -17,6 +17,7 @@ class DashboardTest extends TestCase
         DB::purge('sqlite');
         $this->artisan('migrate', ['--force' => true])->assertExitCode(0);
         $this->withoutMiddleware(EnsureLicensed::class);
+        $this->actingAs(\App\Models\User::factory()->create(['master_slot' => 1]));
         $this->travelTo(\Carbon\Carbon::parse('2026-12-10 00:30:00', 'Asia/Karachi'));
     }
 

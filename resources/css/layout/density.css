@@ -1,4 +1,16 @@
 /* Shared desktop sizing, including the Home-specific shell. */
+.staff-avatar { display: inline-grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; overflow: hidden; background: #e9dfc6; color: #69542a; font: 600 22px var(--font-heading); }
+.staff-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.staff-avatar--large, .staff-photo-preview { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; }
+.sidebar-profile { display: flex; align-items: center; gap: 10px; padding: 4px; color: inherit; font: inherit; }
+.sidebar-profile .staff-avatar { width: 34px; height: 34px; font-size: 18px; }
+.sidebar-profile > span:last-child { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 700px) { .sidebar-profile > span:last-child { display: none; } .sidebar-profile { justify-content: center; } }
+.sidebar-logout { margin-top: auto; display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid #ffffff16; flex-shrink: 0; }
+.sidebar-logout > span { padding-inline: 10px; overflow-wrap: anywhere; }
+.sidebar-logout button { background: transparent; width: 100%; text-align: start; border: 0; cursor: pointer; }
+.team-work-title { margin-top: 24px; }
+.dress-selectors { display: grid; gap: 10px; grid-column: 1 / -1; }
 body,
 body:has(.home) {
     --sidebar-width: 218px;
@@ -7,12 +19,23 @@ body:has(.home) {
 
 .sidebar,
 body:has(.home) .sidebar {
+    --color-green: #193c33;
+    --color-green-light: #2d5548;
+    --color-paper: #f5efe3;
+    --color-brass: #d8a347;
+    --radius: 12px;
+    height: 100dvh;
     padding: 20px 12px 16px;
     gap: 18px;
     overflow-y: auto;
 }
 
+.sidebar__brand,
 body:has(.home) .sidebar__brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-bottom: 1px solid #ffffff16;
     padding: 0 4px 18px;
     gap: 8px;
 }
@@ -23,7 +46,15 @@ body:has(.home) .sidebar__name {
     white-space: normal;
 }
 
+.sidebar__monogram,
 body:has(.home) .sidebar__monogram {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: var(--color-brass);
+    color: var(--color-green);
+    font-family: var(--font-heading);
+    font-weight: 600;
     width: 34px;
     height: 34px;
     font-size: 21px;
@@ -33,7 +64,8 @@ body:has(.home) .sidebar__monogram {
 .sidebar__tagline,
 body:has(.home) .sidebar__tagline { font-size: 9px; }
 .sidebar__link,
-body:has(.home) .sidebar__link { padding: 10px 8px; gap: 10px; font-size: 14px; }
+body:has(.home) .sidebar__link { padding: 10px 8px; gap: 10px; font-size: 14px; font-weight: 600; }
+.sidebar__nav { flex-shrink: 0; }
 .sidebar .icon { width: 20px; height: 20px; }
 .topbar,
 body:has(.home) .topbar { margin: 0 24px; padding: 12px 0; gap: 12px; }
@@ -187,8 +219,10 @@ body:has(.home) #content { padding: 20px 24px; }
 }
 @media (max-width: 700px) {
     body, body:has(.home) { --sidebar-width: 68px; }
-    .sidebar__brand, .sidebar__link > span { display: none; }
-    body:has(.home) .sidebar__brand { display: flex; }
+    .sidebar, body:has(.home) .sidebar { padding: 16px 8px; gap: 14px; }
+    .sidebar__brand, body:has(.home) .sidebar__brand { display: flex; justify-content: center; padding: 0 0 16px; }
+    .sidebar__brand > span:last-child, .sidebar__link > span, .sidebar-logout > span { display: none; }
+    .sidebar__link, body:has(.home) .sidebar__link { justify-content: center; padding: 10px 4px; }
     body:has(.home) .home-search { width: 100%; }
     #content, body:has(.home) #content { padding: 16px; }
 }

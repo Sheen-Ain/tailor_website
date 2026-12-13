@@ -71,4 +71,35 @@ class DatabaseBackupTest extends TestCase
             $this->assertSame('Before', DB::table('customers')->value('name'));
         }
     }
+
+    public function test_staff_assignments_restore_without_replacing_master_credentials(): void
+    {
+        $user = \App\Models\User::factory()->create(['master_slot' => 1]);
+        $order = \App\Models\Order::create(['customer_id' => 1, 'status' => 'received', 'total' => 2000, 'delivery_date' => today()]);
+        $worker = \App\Models\Karigar::create(['name' => 'Worker']);
+        $worker->photo()->create(['mime' => 'image/png', 'content' => base64_encode('photo-backup-fixture')]);
+        DB::transaction(fn () => \App\Support\OrderAssignments::sync($order, [['garment' => 'coat', 'quantity' => 2, 'price' => 1000, 'assignments' => [$worker->id, null]]]));
+        $service = new DatabaseBackup;
+        $saved = $service->snapshot();
+        $user->update(['name' => 'Current master']);
+        $worker->update(['name' => 'Changed']);
+        $worker->photo()->delete();
+        DB::table('dress_assignments')->update(['karigar_id' => null]);
+        $service->restore($saved);
+        $this->assertSame('Current master', $user->fresh()->name);
+        $this->assertSame('Worker', $worker->fresh()->name);
+        $this->assertSame(base64_encode('photo-backup-fixture'), $worker->photo()->sole()->content);
+        $this->assertSame($worker->id, $order->items()->sole()->assignments->first()->karigar_id);
+
+        // Simulate the original app's backup, before staff tables existed.
+        $source = new \PDO('sqlite:'.$saved);
+        $source->exec('DROP TABLE dress_assignments');
+        $source->exec('DROP TABLE karigar_photos');
+        $source->exec('DROP TABLE karigars');
+        $source = null;
+        $service->restore($saved);
+        $this->assertSame(2, DB::table('dress_assignments')->count());
+        $this->assertSame(0, DB::table('dress_assignments')->whereNotNull('karigar_id')->count());
+        $this->assertSame('Worker', $worker->fresh()->name);
+    }
 }

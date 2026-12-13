@@ -1,5 +1,5 @@
-@props(['garment', 'name', 'price' => null, 'quantity' => 1, 'checked' => false])
-<div class="garment-card" data-garment="{{ $garment }}" data-name="{{ $name }}">
+@props(['garment', 'name', 'price' => null, 'quantity' => 1, 'checked' => false, 'karigars' => [], 'assignments' => []])
+<div class="garment-card" data-garment="{{ $garment }}" data-name="{{ $name }}" data-assignments="{{ json_encode($assignments) }}">
     <label class="garment-card__pick">
         <input type="checkbox" class="garment-card__check" value="{{ $garment }}" @checked($checked)>
         <span class="garment-card__box"></span>
@@ -23,5 +23,14 @@
             <input class="field__input" id="price-{{ $garment }}" type="text" inputmode="numeric" autocomplete="off"
                    data-field="price" value="{{ $price ?? '' }}">
         </div>
+        <div class="dress-selectors" data-dress-selectors data-label="{{ __('team.dress') }}"></div>
+        <template data-dress-template>
+            <select class="field__input" data-dress-worker>
+                <option value="">{{ __('team.unassigned') }}</option>
+                @foreach ($karigars as $karigar)
+                    <option value="{{ $karigar->id }}" @disabled(!$karigar->active)>{{ $karigar->name }}{{ $karigar->master_slot ? ' ('.__('team.master').')' : '' }}{{ !$karigar->active ? ' ('.__('team.inactive').')' : '' }}</option>
+                @endforeach
+            </select>
+        </template>
     </div>
 </div>

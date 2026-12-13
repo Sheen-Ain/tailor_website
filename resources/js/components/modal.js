@@ -77,6 +77,7 @@ export function confirmDialog(message) {
 }
 
 export function initModal() {
+    if (!dialog()) return;
     dialog().addEventListener('cancel', (event) => {
         event.preventDefault();
         closeModal();

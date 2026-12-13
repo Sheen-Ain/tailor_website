@@ -5,6 +5,7 @@
     $nav = [
         ['home', 'house'],
         ['customers', 'users'],
+        ['karigars', 'user'],
         ['orders', 'package'],
         ['ready', 'check-circle'],
         ['owes', 'coins'],

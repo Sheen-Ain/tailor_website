@@ -95,6 +95,8 @@ class OrderController extends Controller
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
+            'items.*.assignments' => ['sometimes', 'array', 'list', 'max:50'],
+            'items.*.assignments.*' => ['nullable', 'integer', 'exists:karigars,id'],
             'customer_id' => ['required', 'exists:customers,id'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.garment' => ['required', 'distinct', Rule::in(array_keys(config('garments.items')))],
@@ -160,13 +162,7 @@ class OrderController extends Controller
                 'note' => $data['note'] ?? null,
             ]);
 
-            foreach ($data['items'] as $item) {
-                $order->items()->create([
-                    'garment' => $item['garment'],
-                    'quantity' => $item['quantity'],
-                    'price' => $item['price'],
-                ]);
-            }
+            \App\Support\OrderAssignments::sync($order, $data['items']);
 
             return $order;
         });
@@ -184,6 +180,8 @@ class OrderController extends Controller
         }
 
         $data = $request->validate([
+            'items.*.assignments' => ['sometimes', 'array', 'list', 'max:50'],
+            'items.*.assignments.*' => ['nullable', 'integer', 'exists:karigars,id'],
             'items' => ['required', 'array', 'min:1'],
             'items.*.garment' => ['required', 'distinct', Rule::in(array_keys(config('garments.items')))],
             'items.*.quantity' => ['required', 'integer', 'min:1', 'max:50'],
@@ -240,15 +238,7 @@ class OrderController extends Controller
                 'note' => $data['note'] ?? null,
             ]);
 
-            $order->items()->delete();
-
-            foreach ($data['items'] as $item) {
-                $order->items()->create([
-                    'garment' => $item['garment'],
-                    'quantity' => $item['quantity'],
-                    'price' => $item['price'],
-                ]);
-            }
+            \App\Support\OrderAssignments::sync($order, $data['items']);
         });
 
         return response()->json([

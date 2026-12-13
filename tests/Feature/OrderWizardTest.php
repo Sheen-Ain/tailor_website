@@ -17,6 +17,7 @@ class OrderWizardTest extends TestCase
         DB::purge('sqlite');
         $this->artisan('migrate', ['--force' => true])->assertExitCode(0);
         $this->withoutMiddleware(EnsureLicensed::class);
+        $this->actingAs(\App\Models\User::factory()->create(['master_slot' => 1]));
     }
 
     protected function tearDown(): void

@@ -11,9 +11,21 @@
         @foreach ($nav as [$slug, $icon])
             <a href="{{ route($slug) }}" class="sidebar__link" data-nav>
                 <x-icon :name="$icon" />
-                <span>{{ __('ui.nav.' . $slug) }}</span>
+                <span>{{ $slug === 'karigars' ? __('team.title') : __('ui.nav.' . $slug) }}</span>
             </a>
         @endforeach
     </nav>
-    <div class="sidebar__owner"><span class="sidebar__avatar" aria-hidden="true">GS</span><div><strong>{{ __('dashboard.owner') }}</strong><span>{{ __('dashboard.counter') }}</span></div></div>
+    @auth
+        @php($masterProfile = \App\Models\Karigar::where('master_slot', 1)->first())
+        <form method="POST" action="{{ route('logout') }}" class="sidebar-logout">
+            @csrf
+            @if ($masterProfile)
+                <button type="button" class="sidebar-profile" data-team-open data-url="{{ route('karigars.edit', $masterProfile) }}" aria-label="{{ __('team.edit_profile') }}" title="{{ __('team.edit_profile') }}">
+                    <x-staff-avatar :karigar="$masterProfile" />
+                    <span>{{ $masterProfile->name }}</span>
+                </button>
+            @endif
+            <button type="submit" class="sidebar__link" aria-label="{{ __('team.logout') }}" title="{{ __('team.logout') }}"><x-icon name="arrow-left" /><span>{{ __('team.logout') }}</span></button>
+        </form>
+    @endauth
 </aside>

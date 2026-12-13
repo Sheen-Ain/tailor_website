@@ -29,6 +29,12 @@ export async function ajax(url, { method = 'GET', body = null, loader = true } =
     try {
         const response = await fetch(url, options);
 
+        if (response.status === 401) {
+            const data = await response.clone().json().catch(() => ({}));
+            location.assign(data.login_url || '/login');
+            throw response;
+        }
+
         if (!response.ok) {
             throw response;
         }

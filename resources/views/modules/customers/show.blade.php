@@ -104,6 +104,7 @@
         @else
             <div class="customer-detail__history">
                 @foreach ($orders as $order)
+                    <div class="customer-history-entry">
                     <a class="customer-detail__history-row"
                        href="{{ route('orders.receipt', $order) }}"
                        data-receipt-open
@@ -119,6 +120,8 @@
                             <strong>{{ number_format($order->total) }} {{ __('orders.currency') }}</strong>
                         </span>
                     </a>
+                    <x-button variant="secondary" data-team-open data-url="{{ route('assignments.edit', $order) }}">{{ __('team.assign') }}</x-button>
+                    </div>
                 @endforeach
             </div>
         @endif

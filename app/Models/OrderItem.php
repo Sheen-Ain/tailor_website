@@ -9,6 +9,8 @@ class OrderItem extends Model
 {
     protected $fillable = ['garment', 'quantity', 'price'];
 
+    public function assignments() { return $this->hasMany(DressAssignment::class)->orderBy('piece'); }
+
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);

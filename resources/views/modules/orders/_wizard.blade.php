@@ -1,6 +1,7 @@
 @php
     $editing = isset($editOrder) && $editOrder;
     $existingItems = $editing ? $editOrder->items->keyBy('garment') : collect();
+    $karigars = \App\Models\Karigar::orderByDesc('master_slot')->orderBy('name')->get();
 @endphp
 
     <section class="order-flow"
@@ -39,6 +40,7 @@
         {{-- Step 1: garments --}}
         <div class="wizard__panel" data-step="1">
             <h3 class="wizard__heading">{{ __('orders.choose_garments') }}</h3>
+            <p>{{ __('team.assignment_hint') }}</p>
 
             <div class="garment-grid">
                 @foreach (config('garments.items') as $key => $item)
@@ -47,6 +49,8 @@
                                     :name="__('orders.items.' . $key)"
                                     :price="$existingItem?->price ?? $item['price']"
                                     :quantity="$existingItem?->quantity ?? 1"
+                                    :karigars="$karigars"
+                                    :assignments="$existingItem ? $existingItem->assignments->pluck('karigar_id')->all() : []"
                                     :checked="(bool) $existingItem" />
                 @endforeach
             </div>

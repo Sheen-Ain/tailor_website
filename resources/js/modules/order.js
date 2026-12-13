@@ -37,6 +37,7 @@ function selectedItems() {
             name: card.dataset.name,
             quantity: number(card.querySelector('[data-field="quantity"]').value),
             price: number(card.querySelector('[data-field="price"]').value),
+            assignments: [...card.querySelectorAll('[data-dress-worker]')].map((select) => select.value ? Number(select.value) : null),
         }));
 }
 
@@ -95,7 +96,31 @@ function markQuickPicks() {
     });
 }
 
+function renderAssignments() {
+    qa('.garment-card').forEach((card) => {
+        const list = card.querySelector('[data-dress-selectors]');
+        const quantity = Math.min(50, Math.max(0, number(card.querySelector('[data-field="quantity"]').value) ?? 0));
+        if (list.children.length === quantity) return;
+        const values = list.children.length
+            ? [...list.querySelectorAll('select')].map((select) => select.value)
+            : JSON.parse(card.dataset.assignments || '[]');
+        list.replaceChildren();
+        for (let i = 0; i < quantity; i++) {
+            const label = document.createElement('label');
+            const title = document.createElement('span');
+            title.className = 'field__label';
+            title.textContent = `${list.dataset.label} ${i + 1}`;
+            const select = card.querySelector('[data-dress-template]').content.firstElementChild.cloneNode(true);
+            select.value = String(values[i] ?? '');
+            label.append(title, select);
+            list.append(label);
+        }
+    });
+}
+
 function refresh() {
+    if (state.saving) return;
+    renderAssignments();
     const next = q('[data-wizard-next]');
 
     if (state.step === 1) {
@@ -218,7 +243,7 @@ async function save() {
 
     const body = {
         customer_id: state.customer.id,
-        items: selectedItems().map(({ garment, quantity, price }) => ({ garment, quantity, price })),
+        items: selectedItems().map(({ garment, quantity, price, assignments }) => ({ garment, quantity, price, assignments })),
         delivery_date: q('#order-date').value,
         note: q('#order-note').value,
     };

@@ -41,6 +41,7 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
+            'master_slot' => 'integer',
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];

@@ -5,6 +5,11 @@
     margin-bottom: 1.25rem;
     color: var(--color-ink-soft);
 }
+.customer-history-entry { display: flex; align-items: center; gap: 12px; padding-inline-end: 14px; }
+.customer-history-entry + .customer-history-entry { border-top: 1px solid var(--color-line); }
+.customer-history-entry > a { flex: 1; min-width: 0; }
+.customer-history-entry > button { flex-shrink: 0; }
+@media (max-width: 700px) { .customer-history-entry { flex-wrap: wrap; padding: 0 0 12px; } .customer-history-entry > a { flex-basis: 100%; } .customer-history-entry > button { margin-inline: 18px; } }
 
 .customer-detail .customer-detail__head { flex-wrap: wrap; gap: 18px; margin-bottom: 20px; }
 .customer-detail__head > div { min-width: 0; overflow-wrap: anywhere; }

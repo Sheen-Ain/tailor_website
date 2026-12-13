@@ -40,6 +40,7 @@
     </dl>
 
     <div class="order-card__actions">
+        <x-button variant="secondary" data-team-open data-url="{{ route('assignments.edit', $order) }}">{{ __('team.assign') }}</x-button>
         @if ($mode === 'owes')
             <x-button icon="coins"
                       data-order-pay

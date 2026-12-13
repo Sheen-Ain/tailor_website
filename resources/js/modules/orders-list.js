@@ -164,6 +164,7 @@ document.addEventListener('submit', async (event) => {
             body: { received: document.getElementById('payment-received').value },
         });
 
+        delete form.dataset.saving;
         closeModal();
         showToast((await response.json()).message);
         await refresh();
